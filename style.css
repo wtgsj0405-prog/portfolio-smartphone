@@ -1,0 +1,802 @@
+@charset "UTF-8";
+
+/* =================================================
+  1. GENERAL SETTINGS & UI
+================================================= */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: "Kiwi Maru", serif;
+  font-weight: 400;
+  color: #333;
+  overflow-x: hidden;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* スクロール進行状況バー */
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 0%;
+  height: 4px;
+  background: #b2ebf2;
+  z-index: 1001;
+  transition: width 0.1s;
+}
+
+/* =================================================
+  2. HEADER & NAVIGATION
+================================================= */
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  padding: 20px 0;
+  background-color: transparent;
+  z-index: 100;
+  transition: all 0.4s;
+}
+
+.header.scrolled {
+  background-color: rgba(255, 255, 255, 0.95);
+  padding: 10px 0;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.header-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo-img {
+  height: 50px;
+  width: auto;
+  display: block;
+}
+
+.hamburger {
+  position: relative;
+  width: 30px;
+  height: 24px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  z-index: 110;
+}
+
+.hamburger span {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background-color: #fff;
+  transition: all 0.3s;
+}
+
+.header.scrolled .hamburger span {
+  background-color: #333;
+}
+
+.hamburger span:nth-child(1) {
+  top: 0;
+}
+.hamburger span:nth-child(2) {
+  top: 11px;
+}
+.hamburger span:nth-child(3) {
+  top: 22px;
+}
+
+.hamburger.active span {
+  background-color: #333 !important;
+}
+
+.hamburger.active span:nth-child(1) {
+  transform: translateY(11px) rotate(45deg);
+}
+.hamburger.active span:nth-child(2) {
+  opacity: 0;
+}
+.hamburger.active span:nth-child(3) {
+  transform: translateY(-11px) rotate(-45deg);
+}
+
+.navigation {
+  position: fixed;
+  top: 0;
+  right: -40%;
+  width: 40%;
+  height: 100vh;
+  background-color: rgba(255, 255, 255, 0.95);
+  z-index: 90;
+  transition: all 0.5s;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 100px;
+}
+
+.navigation.active {
+  right: 0;
+}
+
+.nav-list {
+  list-style: none;
+  width: 100%;
+  text-align: center;
+}
+
+.nav-list a {
+  text-decoration: none;
+  color: #333;
+  font-size: 1.25rem;
+  font-weight: bold;
+  display: block;
+  padding: 15px 0;
+}
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  opacity: 0;
+  visibility: hidden;
+  transition: 0.5s;
+  z-index: 80;
+}
+
+.overlay.active {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* =================================================
+  3. PAGETOP & FADE IN
+================================================= */
+.pagetop {
+  position: fixed;
+  right: 25px;
+  bottom: 25px;
+  width: 50px;
+  height: 50px;
+  background-color: #4a6767;
+  color: #fff;
+  border: none;
+  border-radius: 50%;
+  cursor: pointer;
+  z-index: 99;
+  opacity: 0;
+  visibility: hidden;
+  transition: 0.3s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+}
+
+.pagetop.is-show {
+  opacity: 1;
+  visibility: visible;
+}
+
+.js-fade {
+  opacity: 0;
+  transform: translateY(40px);
+  transition:
+    opacity 1s,
+    transform 1s;
+}
+
+.js-fade.is-show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* =================================================
+  4. HERO SECTION
+================================================= */
+.hero {
+  width: 100%;
+  height: 100vh;
+  background: url("images/hero-Images.png") no-repeat center/cover;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+}
+
+.hero-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 40px;
+  text-align: center;
+}
+
+.hero-sub {
+  font-size: 1.2rem;
+  letter-spacing: 0.2em;
+  font-weight: 300;
+  min-height: 1.5em; /* タイピング時のガタつき防止 */
+}
+
+/* タイピングカーソルのアニメーション */
+#js-typing::after {
+  content: "|";
+  animation: blink 0.7s infinite;
+  margin-left: 5px;
+}
+
+@keyframes blink {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0;
+  }
+}
+
+.hero-title-group {
+  display: flex;
+  flex-direction: column;
+  align-items: center; /* 中央寄せに変更 */
+}
+
+.hero-title {
+  font-size: 3.5rem;
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: 0.1em;
+  text-shadow: 2px 2px 10px rgba(0, 0, 0, 0.4);
+}
+
+.hero-name {
+  font-size: 1.1rem;
+  letter-spacing: 0.2em;
+  margin-top: 15px;
+}
+
+/* =================================================
+  5. PROFILE SECTION
+================================================= */
+.profile {
+  padding: 100px 0;
+  background-color: #fff;
+}
+
+h2 {
+  font-size: 2.5rem;
+  font-weight: 500;
+  text-align: center;
+  margin-bottom: 60px;
+  letter-spacing: 0.1em;
+}
+
+.profile-flex {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 80px;
+  max-width: 1050px;
+  margin: 0 auto;
+}
+
+.profile-image img {
+  width: 320px;
+  height: 320px;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 5px solid #fafafa;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+}
+
+.profile-text {
+  flex: 1;
+}
+
+.profile-text h3 {
+  font-size: 2rem;
+  font-weight: 500;
+  margin-bottom: 25px;
+  border-bottom: 2px solid #333;
+  padding-bottom: 15px;
+  display: flex;
+  align-items: baseline;
+}
+
+.profile-text h3 .en {
+  font-size: 1.1rem;
+  color: #999;
+  margin-left: 15px;
+}
+
+.introduction {
+  line-height: 2;
+  margin-bottom: 40px;
+  text-align: justify;
+  color: #444;
+}
+
+.profile-info dl {
+  display: grid;
+  grid-template-columns: 120px 1fr;
+  gap: 25px 0;
+  border-top: 1px dashed #ddd;
+  padding-top: 30px;
+}
+
+.profile-info dt {
+  font-weight: 500;
+  color: #777;
+  font-size: 0.85rem;
+}
+
+.profile-info dd {
+  font-size: 1rem;
+  line-height: 1.7;
+  color: #333;
+}
+
+/* スキルタグのデザイン */
+.profile-info dd span {
+  display: inline-block;
+  background: #e0f7fa;
+  color: #4a6767;
+  padding: 2px 14px;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  margin: 0 4px 8px 0;
+  font-weight: 500;
+}
+
+/* =================================================
+  6. WORKS SECTION
+================================================= */
+.works {
+  padding: 120px 0;
+  background-color: #fff;
+}
+
+.works-section-title {
+  max-width: 1000px;
+  margin: 0 auto 80px;
+  font-size: 2rem;
+  color: #4a6767;
+  letter-spacing: 0.1em;
+}
+
+.works-list {
+  display: flex;
+  flex-direction: column;
+  gap: 150px;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.works-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 5%;
+}
+
+.works-item:nth-child(even) {
+  flex-direction: row-reverse;
+}
+
+.works-img {
+  flex: 0 0 50%;
+  background: #fff;
+  padding: 12px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+  transition: transform 0.3s;
+}
+
+.works-img img {
+  width: 100%;
+}
+
+.works-item:hover .works-img {
+  transform: scale(1.02);
+}
+
+.works-content {
+  flex: 0 0 42%;
+  position: relative;
+}
+
+.number-bg {
+  position: absolute;
+  top: -70px;
+  left: -20px;
+  font-size: 14rem;
+  font-weight: 700;
+  color: #e0f7fa;
+  z-index: -1;
+  font-family: Arial, sans-serif;
+  line-height: 1;
+}
+
+.works-item:nth-child(even) .number-bg {
+  left: auto;
+  right: -20px;
+}
+
+.works-text h3 {
+  font-size: 1.25rem;
+  border-bottom: 1px solid #333;
+  padding-bottom: 12px;
+  margin-bottom: 20px;
+}
+
+.works-text p {
+  font-size: 0.95rem;
+  line-height: 1.8;
+  color: #444;
+  margin-bottom: 30px;
+}
+
+.view-more {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 140px;
+  padding: 10px 22px;
+  background: #b2ebf2;
+  color: #333;
+  text-decoration: none;
+  border-radius: 40px;
+  font-size: 0.85rem;
+  font-weight: bold;
+  box-shadow: 0 4px 10px rgba(178, 235, 242, 0.4);
+  transition: 0.3s;
+  border: none;
+  cursor: pointer;
+}
+
+.view-more:hover {
+  background: #80deea;
+  transform: translateY(-2px);
+}
+
+/* =================================================
+  7. FOOTER SECTION
+================================================= */
+.footer-bg-wrap {
+  width: 100%;
+  min-height: 450px;
+  background: url("images/footer-Images.png") no-repeat center bottom/cover;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.footer-content {
+  text-align: center;
+  color: #333;
+}
+
+.footer-nav {
+  margin-bottom: 40px;
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+}
+
+.footer-nav a {
+  text-decoration: none;
+  color: #4a6767;
+  font-weight: 500;
+}
+
+.footer-main {
+  margin-bottom: 40px;
+}
+
+.student-no {
+  font-size: 0.9rem;
+  color: #666;
+  margin-bottom: 10px;
+}
+
+.footer-name {
+  font-size: 1.5rem;
+}
+
+.footer-name .en {
+  font-size: 1rem;
+  color: #888;
+  margin-left: 10px;
+}
+
+.copyright {
+  font-size: 0.75rem;
+  color: #777;
+}
+
+/* =================================================
+  8. WORK DETAIL
+================================================= */
+.detail-container {
+  padding: 100px 0;
+}
+
+.detail-section {
+  margin-bottom: 80px;
+}
+
+.detail-heading {
+  font-size: 1.25rem;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border-bottom: 1px solid #eee;
+  padding-bottom: 15px;
+  margin-bottom: 40px;
+}
+
+.detail-heading::before {
+  content: "";
+  width: 16px;
+  height: 16px;
+  background-color: #b2ebf2;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.detail-flex {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 60px;
+}
+
+.detail-text {
+  flex: 1;
+  line-height: 2;
+  color: #444;
+}
+
+.detail-image {
+  flex: 0 0 45%;
+}
+
+.site-link {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  border-radius: 8px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+}
+
+.site-link img {
+  width: 100%;
+  display: block;
+  transition:
+    transform 0.5s,
+    filter 0.5s;
+}
+
+.site-link:hover img {
+  transform: scale(1.1);
+  filter: brightness(0.6);
+}
+
+.link-caption {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: #fff;
+  font-weight: bold;
+  font-size: 1.1rem;
+  letter-spacing: 0.1em;
+  border: 1px solid #fff;
+  padding: 12px 24px;
+  opacity: 0;
+  transition: 0.4s;
+  pointer-events: none;
+}
+
+.site-link:hover .link-caption {
+  opacity: 1;
+}
+
+.detail-plain-text,
+.detail-description-full {
+  line-height: 2;
+  color: #444;
+}
+
+/* 前後ナビゲーションボタンのレイアウト */
+.prev-next-nav {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.detail-back {
+  margin-top: 60px;
+}
+
+/* =================================================
+  9. WORK DETAIL OPTIMIZATION (追記分)
+================================================= */
+
+/* リスト（箇条書き）のデザイン調整 */
+.detail-description-full ul {
+  list-style: none;
+  padding: 0;
+  margin-top: 20px;
+}
+
+.detail-description-full li {
+  margin-bottom: 2rem; /* 項目ごとの余白を広めにとる */
+  line-height: 1.8;
+  color: #444;
+}
+
+/* 箇条書きのタイトル（■の部分）のデザイン */
+.detail-description-full li strong {
+  display: inline-block;
+  font-size: 1.1rem;
+  color: #333;
+  margin-bottom: 0.5rem;
+  position: relative;
+  padding-left: 18px; /* 丸印の分の余白 */
+}
+
+/* 箇条書きの横にアクセントの丸印を自動付与 */
+.detail-description-full li strong::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 55%;
+  transform: translateY(-50%);
+  width: 8px;
+  height: 8px;
+  background-color: #b2ebf2; /* サイトのテーマカラー */
+  border-radius: 50%;
+}
+
+/* 専門用語（table, grid等）を強調するスタイル */
+.detail-description-full code {
+  background-color: #f3f4f6;
+  color: #d81b60; /* 少し目立つ色に */
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-family: Consolas, Monaco, "Andale Mono", monospace;
+  font-size: 0.9em;
+}
+
+/* 25時、などの特殊なテキスト配置用 */
+.text-left {
+  text-align: left !important;
+}
+.text-right {
+  text-align: right !important;
+}
+
+/* --- 既存のコードの後に以下を追加、または全体を差し替え --- */
+
+/* （中略：既存のスタイルはそのまま活かし、以下のメディアクエリを末尾に追加してください） */
+
+/* =================================================
+  10. RESPONSIVE (FOR SMARTPHONE)
+================================================= */
+@media (max-width: 768px) {
+  /* 全般 */
+  h2 {
+    font-size: 1.8rem;
+    margin-bottom: 40px;
+  }
+
+  /* ヘッダー・ナビゲーション */
+  .navigation {
+    width: 70%; /* スマホではメニューを少し広めに */
+    right: -70%;
+  }
+
+  /* HEROセクション */
+  .hero-title {
+    font-size: 2rem; /* 文字を小さくしてはみ出し防止 */
+  }
+  .hero-sub {
+    font-size: 1rem;
+  }
+
+  /* PROFILEセクション */
+  .profile-flex {
+    flex-direction: column; /* 縦並びに変更 */
+    align-items: center;
+    gap: 40px;
+  }
+
+  .profile-image img {
+    width: 200px; /* 画像を小さく */
+    height: 200px;
+  }
+
+  .profile-text h3 {
+    font-size: 1.5rem;
+    justify-content: center;
+  }
+
+  .profile-info dl {
+    grid-template-columns: 1fr; /* 項目名と内容を縦に並べる */
+    gap: 10px;
+  }
+
+  .profile-info dt {
+    border-bottom: 1px solid #eee;
+    padding-bottom: 5px;
+  }
+
+  /* WORKSセクション */
+  .works-list {
+    gap: 80px;
+  }
+
+  .works-item, 
+  .works-item:nth-child(even) {
+    flex-direction: column; /* すべて縦並びに */
+    gap: 20px;
+  }
+
+  .works-img, 
+  .works-content {
+    flex: 0 0 100%;
+    width: 100%;
+  }
+
+  .number-bg {
+    font-size: 8rem; /* 背景数字を小さく */
+    top: -40px;
+    left: 0;
+  }
+
+  /* 詳細ページ (WORK DETAIL) */
+  .detail-flex {
+    flex-direction: column;
+    gap: 30px;
+  }
+
+  .detail-image {
+    order: -1; /* 画像を先に表示 */
+    flex: 0 0 100%;
+  }
+
+  /* フッター */
+  .footer-nav {
+    flex-direction: column;
+    gap: 15px;
+    align-items: center;
+  }
+}
+
+/* 小さなスマホ用 (iPhone SEなど) */
+@media (max-width: 480px) {
+  .hero-title {
+    font-size: 1.6rem;
+  }
+  .container {
+    padding: 0 15px;
+  }
+}

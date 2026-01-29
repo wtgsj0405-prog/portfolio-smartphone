@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>My Favorite Game | 大矢 幸翔</title>
+    <link rel="stylesheet" href="https://unpkg.com/ress/dist/ress.min.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Kiwi+Maru:wght@300;400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+
+  <body>
+    <header class="header">
+      <div class="header-inner">
+        <a href="index.html" class="logo-link">
+          <img src="images/rogo.png" alt="Portfolio Logo" class="logo-img" />
+        </a>
+        <button class="hamburger" id="js-hamburger">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+      <nav class="navigation" id="js-nav">
+        <ul class="nav-list">
+          <li><a href="index.html">Topに戻る</a></li>
+          <li>
+            <hr
+              style="border: 0; border-top: 0.5px solid #ddd; margin: 10px 40px"
+            />
+          </li>
+          <li><a href="work1.html">Project 01</a></li>
+          <li><a href="work2.html">Project 02</a></li>
+          <li><a href="work3.html">Project 03</a></li>
+        </ul>
+      </nav>
+      <div class="overlay" id="js-overlay"></div>
+    </header>
+
+    <button id="js-pagetop" class="pagetop">↑</button>
+
+    <main>
+      <section class="hero">
+        <div class="hero-content">
+          <span class="hero-sub">一年前期制作</span>
+          <div class="hero-title-group">
+            <h1 class="hero-title">My Favorite Game</h1>
+            <p class="hero-name">Project 01</p>
+          </div>
+        </div>
+      </section>
+
+      <div class="container detail-container js-fade">
+        <section class="detail-section">
+          <h2 class="detail-heading">サイトの概要</h2>
+          <div class="detail-flex">
+            <div class="detail-text">
+              <p>
+                自身の趣味であるゲーム5作品（APEX、艦これ、モンハン、ポケモン、遊戯王）の魅力を紹介するポータルサイトです。
+                HTMLの学習を始めて最初に制作した作品であり、作品ごとに異なる情報の性質（ゲームシステムの説明、ステータス表、カード画像など）を
+                適切にマークアップし、Webページの基本構造を理解することを目標に制作しました。
+              </p>
+            </div>
+            <div class="detail-image">
+              <a
+                href="成果物/一年前期制作課題/index.html"
+                target="_blank"
+                class="site-link"
+              >
+                <img src="images/webImg1.png" alt="APEX紹介サイトへ" />
+                <span class="link-caption">VIEW SITE</span>
+              </a>
+            </div>
+          </div>
+        </section>
+
+        <section class="detail-section">
+          <h2 class="detail-heading">制作期間</h2>
+          <p class="detail-plain-text">制作期間：8コマ</p>
+        </section>
+
+        <section class="detail-section">
+          <h2 class="detail-heading">使用技術・ツール</h2>
+          <p class="detail-plain-text">VScode / HTML / CSS</p>
+        </section>
+
+        <section class="detail-section">
+          <h2 class="detail-heading">制作時のポイント</h2>
+          <div class="detail-description-full">
+            <ul>
+              <li>
+                <strong>■ 適切なマークアップによる情報の構造化</strong><br />
+                ポケモンの努力値詳細やAPEXのレジェンド使用率など、数値を含む複雑なデータを扱うために
+                <code>table</code> タグを活用しました。<code>rowspan</code>
+                によるセルの結合を使いこなし、ユーザーが一目で情報を比較・理解できるレイアウトを追求しました。
+              </li>
+              <li>
+                <strong>■ サイト構造とディレクトリ設計の習得</strong><br />
+                トップページから各作品の個別ページへの遷移、および各階層からトップへ戻る一貫したナビゲーションを構築しました。この制作を通じ、相対パスによる正確なファイル管理と、Webサイトにおける論理的なディレクトリ階層の基礎を深く習得しました。
+              </li>
+            </ul>
+          </div>
+        </section>
+
+        <div class="detail-back">
+          <div class="prev-next-nav">
+            <a href="index.html#works" class="view-more">一覧に戻る</a>
+            <a href="work2.html" class="view-more">Project 02 →</a>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <div class="footer-bg-wrap">
+        <div class="container">
+          <div class="footer-content">
+            <div class="footer-main">
+              <p class="student-no">246011</p>
+              <h3 class="footer-name">
+                大矢 幸翔 <span class="en">Oya Yukito</span>
+              </h3>
+            </div>
+            <p class="copyright">
+              &copy; 2026 Yukihiro Oya. All Rights Reserved.
+            </p>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>

@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>プロセカ紹介サイト | 大矢 幸翔</title>
+    <link rel="stylesheet" href="https://unpkg.com/ress/dist/ress.min.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Kiwi+Maru:wght@300;400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="header">
+      <div class="header-inner">
+        <a href="index.html" class="logo-link">
+          <img src="images/rogo.png" alt="Portfolio Logo" class="logo-img" />
+        </a>
+        <button class="hamburger" id="js-hamburger">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+      <nav class="navigation" id="js-nav">
+        <ul class="nav-list">
+          <li><a href="index.html">Topに戻る</a></li>
+          <li>
+            <hr
+              style="border: 0; border-top: 0.5px solid #ddd; margin: 10px 40px"
+            />
+          </li>
+          <li><a href="work1.html">Project 01</a></li>
+          <li><a href="work2.html">Project 02</a></li>
+          <li><a href="work3.html">Project 03</a></li>
+        </ul>
+      </nav>
+      <div class="overlay" id="js-overlay"></div>
+    </header>
+
+    <button id="js-pagetop" class="pagetop">↑</button>
+
+    <main>
+      <section class="hero">
+        <div class="hero-content">
+          <span class="hero-sub">二年前期制作</span>
+          <div class="hero-title-group">
+            <h1 class="hero-title">Project SEKAI Movie</h1>
+            <p class="hero-name">Project 03</p>
+          </div>
+        </div>
+      </section>
+
+      <div class="container detail-container js-fade">
+        <section class="detail-section">
+          <h2 class="detail-heading">サイトの概要</h2>
+          <div class="detail-flex">
+            <div class="detail-text">
+              <p>
+                劇場版「プロジェクトセカイ」の公開を記念して制作した、映画情報のまとめサイトです。
+                二年前期の集大成として、初めてデザインツールの「Figma」を導入。事前の設計段階で全体のカラー構成やレイアウトを確定させてから実装に移るという、
+                実際の現場に近いフローで制作しました。映画のストーリー、ユニット紹介、楽曲情報など、複数のコンテンツを多角的な視点から紹介する本格的なWebサイトを目指しました。
+              </p>
+            </div>
+            <div class="detail-image">
+              <a
+                href="成果物/二年前期制作課題/top.html"
+                target="_blank"
+                class="site-link"
+              >
+                <img src="images/webImg3.png" alt="プロセカ紹介サイトへ" />
+                <span class="link-caption">VIEW SITE</span>
+              </a>
+            </div>
+          </div>
+        </section>
+
+        <section class="detail-section">
+          <h2 class="detail-heading">制作期間</h2>
+          <p class="detail-plain-text">制作期間8コマ</p>
+        </section>
+
+        <section class="detail-section">
+          <h2 class="detail-heading">使用技術・ツール</h2>
+          <p class="detail-plain-text">
+            Figma / VScode / HTML / CSS / JavaScript
+          </p>
+        </section>
+
+        <section class="detail-section">
+          <h2 class="detail-heading">制作時のポイント</h2>
+          <div class="detail-description-full">
+            <ul>
+              <li>
+                <strong>■ Figmaを用いたロジカルなデザイン設計</strong><br />
+                実装前にFigmaで詳細なプロトタイプを作成し、コンテンツの優先順位やブランドイメージを整理しました。その結果、全5ページのHTMLにわたって統一感のあるデザインや、情報の強弱を意識したタイポグラフィを実現できました。
+              </li>
+              <li>
+                <strong>■ SCSSによる効率的なスタイル管理と共通化</strong><br />
+                制作効率を高めるため、CSSの代わりにSCSSを導入しました。ネスト構造や変数の概念を活用し、ユニットごとのテーマカラーに合わせた細やかな色分けや、複雑なレイアウト調整を正確に行いました。
+              </li>
+              <li>
+                <strong>■ マルチメディア要素の最適化とレスポンシブ配置</strong
+                ><br />
+                YouTube動画を
+                <code>iframe</code>
+                タグで適切に埋め込み、サイトの利便性を高めました。CSS
+                GridとFlexboxを適材適所で使い分け、動画とテキストが美しく整列するレスポンシブな配置にこだわりました。
+              </li>
+            </ul>
+          </div>
+        </section>
+
+        <div class="detail-back">
+          <div class="prev-next-nav">
+            <a href="work2.html" class="view-more">← Project 02</a>
+            <a href="index.html#works" class="view-more">一覧に戻る</a>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <div class="footer-bg-wrap">
+        <div class="container">
+          <div class="footer-content">
+            <div class="footer-main">
+              <p class="student-no">246011</p>
+              <h3 class="footer-name">
+                大矢 幸翔 <span class="en">Oya Yukito</span>
+              </h3>
+            </div>
+            <p class="copyright">
+              &copy; 2026 Yukihiro Oya. All Rights Reserved.
+            </p>
+          </div>
+        </div>
+      </div>
+    </footer>
+    <script src="script.js"></script>
+  </body>
+</html>

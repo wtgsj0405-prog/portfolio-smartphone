@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>星川サラ紹介サイト | 大矢 幸翔</title>
+    <link rel="stylesheet" href="https://unpkg.com/ress/dist/ress.min.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Kiwi+Maru:wght@300;400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="header">
+      <div class="header-inner">
+        <a href="index.html" class="logo-link">
+          <img src="images/rogo.png" alt="Portfolio Logo" class="logo-img" />
+        </a>
+        <button class="hamburger" id="js-hamburger">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+      <nav class="navigation" id="js-nav">
+        <ul class="nav-list">
+          <li><a href="index.html">Topに戻る</a></li>
+          <li>
+            <hr
+              style="border: 0; border-top: 0.5px solid #ddd; margin: 10px 40px"
+            />
+          </li>
+          <li><a href="work1.html">Project 01</a></li>
+          <li><a href="work2.html">Project 02</a></li>
+          <li><a href="work3.html">Project 03</a></li>
+        </ul>
+      </nav>
+      <div class="overlay" id="js-overlay"></div>
+    </header>
+
+    <button id="js-pagetop" class="pagetop">↑</button>
+
+    <main>
+      <section class="hero">
+        <div class="hero-content">
+          <span class="hero-sub">一年後期制作</span>
+          <div class="hero-title-group">
+            <h1 class="hero-title">Hoshikawa Sara Fansite</h1>
+            <p class="hero-name">Project 02</p>
+          </div>
+        </div>
+      </section>
+
+      <div class="container detail-container js-fade">
+        <section class="detail-section">
+          <h2 class="detail-heading">サイトの概要</h2>
+          <div class="detail-flex">
+            <div class="detail-text">
+              <p>
+                にじさんじ所属のVTuber、星川サラさんの魅力を凝縮した非公式ファンサイトです。
+                初めてのWeb制作として、単に情報を羅列するのではなく、「プロフィール」「衣装一覧」「楽曲紹介」など、
+                ファンが求めるコンテンツをカテゴリごとに整理しました。1ページで彼女の活動全体を把握できる構成に加え、より詳細な情報へ誘導する内部ページ（subIndex.html）への導線設計にも挑戦しました。
+              </p>
+            </div>
+            <div class="detail-image">
+              <a
+                href="成果物/一年後期制作課題/index.html"
+                target="_blank"
+                class="site-link"
+              >
+                <img src="images/webImg2.png" alt="星川サラ紹介サイトへ" />
+                <span class="link-caption">VIEW SITE</span>
+              </a>
+            </div>
+          </div>
+        </section>
+
+        <section class="detail-section">
+          <h2 class="detail-heading">制作期間</h2>
+          <p class="detail-plain-text">制作期間：8コマ</p>
+        </section>
+
+        <section class="detail-section">
+          <h2 class="detail-heading">使用技術・ツール</h2>
+          <p class="detail-plain-text">VScode / HTML / CSS / Photoshop</p>
+        </section>
+
+        <section class="detail-section">
+          <h2 class="detail-heading">制作時のポイント</h2>
+          <div class="detail-description-full">
+            <ul>
+              <li>
+                <strong
+                  >■ 外部ライブラリ導入によるユーザー体験（UX）の向上</strong
+                ><br />
+                「衣装一覧」セクションでは、jQueryベースのライブラリ「Lightbox2」を導入しました。画像を単に並べるだけでなく、クリック時に画面いっぱいに拡大表示させる仕組みを取り入れることで、衣装の細かなデザインまで楽しんでもらえる視覚的な体験を意識しました。
+              </li>
+              <li>
+                <strong>■ CSS Gridを活用したリズムのあるレイアウト実装</strong
+                ><br />
+                楽曲紹介セクションでは
+                <code>display: grid;</code>
+                を活用し、YouTubeプレイヤーと楽曲情報を交互に配置する複雑なレイアウトを実装しました。<code
+                  >grid-column</code
+                >
+                や
+                <code>grid-row</code>
+                を使いこなすことで、単調な縦並びを避け、視覚的にリズムのある「飽きさせないデザイン」を実現しました。
+              </li>
+            </ul>
+          </div>
+        </section>
+
+        <div class="detail-back">
+          <div class="prev-next-nav">
+            <a href="work1.html" class="view-more">← Project 01</a>
+            <a href="index.html#works" class="view-more">一覧に戻る</a>
+            <a href="work3.html" class="view-more">Project 03 →</a>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <div class="footer-bg-wrap">
+        <div class="container">
+          <div class="footer-content">
+            <div class="footer-main">
+              <p class="student-no">246011</p>
+              <h3 class="footer-name">
+                大矢 幸翔 <span class="en">Oya Yukito</span>
+              </h3>
+            </div>
+            <p class="copyright">
+              &copy; 2026 Yukihiro Oya. All Rights Reserved.
+            </p>
+          </div>
+        </div>
+      </div>
+    </footer>
+    <script src="script.js"></script>
+  </body>
+</html>

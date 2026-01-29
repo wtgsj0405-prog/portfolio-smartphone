@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Portfolio | Yukihiro Oya</title>
+
+    <link rel="stylesheet" href="https://unpkg.com/ress/dist/ress.min.css" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Kiwi+Maru:wght@300;400;500&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="style.css" />
+  </head>
+
+  <body>
+    <header class="header">
+      <div class="header-inner">
+        <a href="index.html" class="logo-link">
+          <img src="images/rogo.png" alt="Portfolio Logo" class="logo-img" />
+        </a>
+
+        <button class="hamburger" id="js-hamburger">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+
+      <nav class="navigation" id="js-nav">
+        <ul class="nav-list">
+          <li><a href="#about">About</a></li>
+          <li><a href="#works">Project</a></li>
+          <li><a href="#contact">Contact</a></li>
+          <li>
+            <hr
+              style="border: 0; border-top: 0.5px solid #ddd; margin: 10px 40px"
+            />
+          </li>
+          <li><a href="work1.html">Project 01</a></li>
+          <li><a href="work2.html">Project 02</a></li>
+          <li><a href="work3.html">Project 03</a></li>
+        </ul>
+      </nav>
+
+      <div class="overlay" id="js-overlay"></div>
+    </header>
+
+    <button id="js-pagetop" class="pagetop">↑</button>
+
+    <main>
+      <section class="hero">
+        <div class="hero-content">
+          <span class="hero-sub" id="js-typing"></span>
+          <div class="hero-title-group">
+            <h1 class="hero-title">単位認定課題作品集</h1>
+            <p class="hero-name">246011　大矢 幸翔</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="about" class="profile js-fade">
+        <div class="container">
+          <h2>Profile</h2>
+          <div class="profile-flex">
+            <div class="profile-image">
+              <img src="images/myphoto.png" alt="大矢 幸翔のプロフィール写真" />
+            </div>
+
+            <div class="profile-text">
+              <h3>大矢 幸翔 <span class="en">Oya Yukito</span></h3>
+              <p class="introduction">
+                専門学校での授業や個人制作を通して、HTML・CSS・JavaScriptを中心にWeb制作の基礎から応用まで学んでいます。見た目のデザインだけでなく、情報の伝わりやすさや操作のしやすさを意識したサイト制作を心がけています。また、コード自体の見やすさにも配慮し、後から見返したときにも分かりやすい実装を意識しています。制作中に発生したエラーや課題については、自分で調べながら一つずつ解決することを大切にしています。現在は、より実践的なフロントエンドの知識や表現力を身につけるため、学習と制作を継続しています。
+              </p>
+
+              <div class="profile-info">
+                <dl>
+                  <dt>Birth</dt>
+                  <dd>2005年04月05日</dd>
+                  <dt>Affiliation</dt>
+                  <dd>
+                    札幌未来情報専門学校<br />
+                    ITシステムエンジニア学科 2年
+                  </dd>
+                  <dt>Skills</dt>
+                  <dd>
+                    <span>HTML</span> / <span>CSS</span> /
+                    <span>JavaScript</span> / <span>Figma</span>
+                  </dd>
+                </dl>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="works" class="works js-fade">
+        <div class="container">
+          <h2 class="works-section-title">Project</h2>
+          <div class="works-list">
+            <article class="works-item">
+              <div class="works-img">
+                <img src="images/webImg1.png" alt="APEX紹介サイト" />
+              </div>
+              <div class="works-content">
+                <div class="number-bg">01</div>
+                <div class="works-text">
+                  <h3>一年前期_My Favorite Game</h3>
+                  <p>
+                    初めての成果物で、自分の好きなものについての紹介サイトを作成しました。
+                  </p>
+                  <a href="work1.html" class="view-more">詳しく見る</a>
+                </div>
+              </div>
+            </article>
+
+            <article class="works-item">
+              <div class="works-img">
+                <img src="images/webImg2.png" alt="星川サラ紹介サイト" />
+              </div>
+              <div class="works-content">
+                <div class="number-bg">02</div>
+                <div class="works-text">
+                  <h3>一年後期_星川サラ紹介サイト</h3>
+                  <p>
+                    CSSを意識して、見やすさに配慮し推しの紹介サイトを作成しました。
+                  </p>
+                  <a href="work2.html" class="view-more">詳しく見る</a>
+                </div>
+              </div>
+            </article>
+
+            <article class="works-item">
+              <div class="works-img">
+                <img src="images/webImg3.png" alt="プロセカ紹介サイト" />
+              </div>
+              <div class="works-content">
+                <div class="number-bg">03</div>
+                <div class="works-text">
+                  <h3>二年前期_劇場版プロジェクトセカイ紹介サイト</h3>
+                  <p>Figmaを使い、サイト内の構成を意識して作成しました。</p>
+                  <a href="work3.html" class="view-more">詳しく見る</a>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer id="contact" class="footer">
+      <div class="footer-bg-wrap">
+        <div class="container">
+          <div class="footer-content">
+            <nav class="footer-nav">
+              <a href="index.html">Top</a>
+              <a href="#about">Profile</a>
+              <a href="#works">Project</a>
+            </nav>
+
+            <div class="footer-main">
+              <p class="student-no">246011</p>
+              <h3 class="footer-name">
+                大矢 幸翔 <span class="en">Oya Yukito</span>
+              </h3>
+            </div>
+
+            <p class="copyright">
+              &copy; 2026 Yukihiro Oya. All Rights Reserved.
+            </p>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>
